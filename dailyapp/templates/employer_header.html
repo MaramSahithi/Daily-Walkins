@@ -1,0 +1,25 @@
+
+{% load static %}
+
+   <header>
+	  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+	    <div class="container-fluid px-md-4	">
+	      <a class="navbar-brand" href="/empunknown/">Daily Walkins - Online Job Portal System</a>
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav ml-auto">
+				<li class="nav-item"><a href="{% url 'empunknown' %}" class="nav-link"> Home</a></li>
+	           <li class="nav-item"><a href="{% url 'employer_view' %}" class="nav-link"> View Profile</a></li>
+	          <li class="nav-item"><a href="{% url 'add_notification' %}" class="nav-link"> Add Notification</a></li>
+	          <li class="nav-item"><a href="{% url 'notification_view' %}" class="nav-link"> View Notification</a></li>
+				<li class="nav-item"><a href="{% url 'employer_chpwd' %}" class="nav-link"> Change Password</a></li>
+	          <li class="nav-item"><a href="{% url 'employer_logout' %}" class="nav-link">Logout</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+
+       </header>

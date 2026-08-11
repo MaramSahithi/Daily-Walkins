@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Daily walkins</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+
+{% include 'candidate_header.html' %}
+
+<div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-12 ftco-animate text-center mb-5">
+                <h1 class="mb-3 bread">Walkins</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<div class="container mt-5">
+    <div class="row">
+        {% for x in recomend %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+               <div class="card-body">
+    <h5 class="card-title text-primary">
+        <i class="fas fa-briefcase text-warning"></i> {{ x.title }}
+    </h5>
+    <p class="card-text">
+        <i class="fas fa-align-left text-secondary"></i> <strong>Description:</strong> {{ x.description }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-rupee-sign text-success"></i> <strong>Salary:</strong> ₹{{ x.salary }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-user-tie text-info"></i> <strong>Experience:</strong> {{ x.experience }} years
+    </p>
+    <p class="card-text">
+        <i class="fas fa-code text-primary"></i> <strong>Required Skills:</strong> {{ x.skills_required }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-tasks text-danger"></i> <strong>Responsibilities:</strong> {{ x.responsibility }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-envelope text-warning"></i> <strong>Employer:</strong> {{ x.employer.email }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-city text-info"></i> <strong>City:</strong> {{ x.city }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-calendar-check text-success"></i> <strong>Interview Date:</strong> {{ x.interview_date }}
+    </p>
+    <p class="card-text">
+        <i class="fas fa-clock text-primary"></i> <strong>Posted Date:</strong> {{ x.posted_date }}
+    </p>
+    {% with applied=resume_list|yesno:"Applied,Apply Now" %}
+{% if x.id in applied_jobs %}
+    <button class="btn btn-success btn-block" disabled>
+        <i class="fas fa-check-circle"></i> Applied
+    </button>
+{% else %}
+    <a href="/applyjob/{{ x.id }}" class="btn btn-warning btn-block">
+        <i class="fas fa-paper-plane"></i> Apply Now
+    </a>
+{% endif %}
+{% endwith %}
+</div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center text-danger">No Data Found</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<!-- Bootstrap JS (Optional if Bootstrap functionality is needed) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+

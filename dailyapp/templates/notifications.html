@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Daily Walkins</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .notification-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            height: 400px; /* Fixed card height */
+            overflow: auto; /* Add scroll when content exceeds height */
+            background-color: #fff;
+        }
+        .notification-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .notification-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .notification-info {
+            margin-top: 10px;
+        }
+        .notification-btn {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .apply-btn a {
+            text-decoration: none;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    {% include 'candidate_header.html' %}
+
+    <div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-end justify-content-start">
+                <div class="col-md-12 ftco-animate text-center mb-5">
+                    <h1 class="mb-3 bread">Notifications</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <br>
+    <section class="contact-section ml-2">
+        <div class="container">
+            <div class="row">
+                {% for notifications in notifications %}
+                <div class="col-md-4 mb-4">
+                    <div class="notification-card">
+    <h5 class="notification-title">
+        <i class="fas fa-bell" style="color:orange"></i> {{ notifications.title }}
+    </h5>
+    <div class="notification-info">
+        <p><i class="fas fa-align-left" style="color:orange"></i> <strong>Description:</strong> {{ notifications.description }}</p>
+        <p><i class="fas fa-rupee-sign" style="color:orange"></i> <strong>Salary:</strong> ₹{{ notifications.salary }}</p>
+        <p><i class="fas fa-briefcase" style="color:orange"></i> <strong>Experience:</strong> {{ notifications.experience }} years</p>
+        <p><i class="fas fa-tools" style="color:orange"></i> <strong>Skills Required:</strong> {{ notifications.skills_required }}</p>
+        <p><i class="fas fa-tasks" style="color:orange"></i> <strong>Responsibilities:</strong> {{ notifications.responsibility }}</p>
+        <p><i class="fas fa-envelope" style="color:orange"></i> <strong>Employer Email:</strong> {{ notifications.employer.email }}</p>
+        <p><i class="fas fa-city" style="color:orange"></i> <strong>City:</strong> {{ notifications.city }}</p>
+        <p><i class="fas fa-calendar-alt" style="color:orange"></i> <strong>Interview Date:</strong> {{ notifications.interview_date }}</p>
+        <p><i class="fas fa-clock" style="color:orange"></i> <strong>Posted Date:</strong> {{ notifications.posted_date }}</p>
+    </div>
+    <div class="notification-btn">
+    {% if notifications.interview_date >= today %}
+        {% if notifications.id in applied_jobs %}
+            <button class="btn btn-success" disabled>
+                <i class="fas fa-check"></i> Applied
+            </button>
+        {% else %}
+            <button class="btn btn-warning apply-btn">
+                <a href="/applyjob/{{ notifications.id }}">
+                    <i class="fas fa-paper-plane"></i> Apply
+                </a>
+            </button>
+        {% endif %}
+    {% else %}
+        <button class="btn btn-secondary" disabled>
+            <i class="fas fa-times"></i> Job Was Closed
+        </button>
+    {% endif %}
+</div>
+</div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p>No data found</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <br>
+    {% include 'footer.html' %}
+</body>
+</html>
+
+

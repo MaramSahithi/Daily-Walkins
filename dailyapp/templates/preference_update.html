@@ -1,0 +1,93 @@
+<html lang="en">
+{% load static %}
+<head>
+  <title>Daily Walkins</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  {% include 'candidate_header.html' %}
+
+  <div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row no-gutters slider-text align-items-end justify-content-start">
+        <div class="col-md-12 ftco-animate text-center mb-5">
+          <h1 class="mb-3 bread">Update Here</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+          <div class="card shadow-lg p-4 mb-5 bg-white rounded">
+            <div class="card-body">
+              <h2 class="card-title text-center mb-4">Update Preferences</h2>
+
+              <form class="form-contact" action="{% url 'preference_update' %}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                  <label><strong>Preference Id:</strong></label>
+                  <input class="form-control" name="id" type="number" value="{{ preferences.id }}" placeholder="Enter id" readonly>
+                </div>
+
+                  <input class="form-control" name="candidate" type="hidden" value="{{ preferences.candidate.id }}" readonly placeholder="Enter email" required>
+
+                <div class="form-group">
+                  <label><strong>Enter City:</strong></label>
+                  <input class="form-control" name="city" id="city" type="text" value="{{ preferences.city }}" placeholder="Enter city" required>
+                </div>
+
+                <div class="form-group">
+                  <label><strong>Technologies:</strong></label>
+                  <input class="form-control" name="technologies" id="technologies" type="text" value="{{ preferences.technologies }}" placeholder="Enter technologies" required>
+                </div>
+
+                <div class="form-group">
+                  <label><strong>Experience:</strong></label>
+                  <input class="form-control" name="experience" id="experience" type="text" value="{{ preferences.experience }}" placeholder="Enter experience" required>
+                </div>
+
+                <div class="form-group">
+                  <label><strong>Salary:</strong></label>
+                  <input class="form-control" name="salary" id="salary" type="number" value="{{ preferences.salary }}" placeholder="Enter salary" required>
+                </div>
+
+                <div class="form-group text-center">
+                  <button type="submit" class="btn btn-primary btn-block">Update</button>
+                </div>
+
+              </form>
+              <div class="text-center">
+                {{ msg }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% include 'footer.html' %}
+</body>
+
+</html>
+

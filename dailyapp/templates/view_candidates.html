@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Daily Walkins</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'admin_header.html' %}
+
+    <div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-end justify-content-start">
+                <div class="col-md-12 ftco-animate text-center mb-5">
+                    <h1 class="mb-3 bread">Candidates</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <br>
+    <section class="contact-section ml-2">
+        <div class="container">
+            <div class="row">
+                {% for candidates in candidates %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-lg">
+                        <img src="{{ candidates.candidate_image.url }}" class="card-img-top" alt="Candidate Image" height="250px" width="100%">
+                        <div class="card-body">
+                            <h5 class="card-title font-weight-bold"><i class="fas fa-user"></i> {{ candidates.fullname }}</h5>
+                            <p class="card-text">
+                                <i class="fas fa-envelope text-primary"></i> <strong>Email:</strong> {{ candidates.email }}<br>
+                                <i class="fas fa-phone-alt text-success"></i> <strong>Mobile:</strong> {{ candidates.mobile }}<br>
+                                <i class="fas fa-map-marker-alt text-danger"></i> <strong>City:</strong> {{ candidates.city }}<br>
+                                <i class="fas fa-graduation-cap text-info"></i> <strong>Qualification:</strong> {{ candidates.qualification }}<br>
+                                <i class="fas fa-laptop-code text-warning"></i> <strong>Technologies:</strong> {{ candidates.technologies }}<br>
+                                <i class="fas fa-info-circle text-secondary"></i> <strong>About:</strong> {{ candidates.about_me }}<br>
+                                <i class="fas fa-briefcase text-muted"></i> <strong>Experience:</strong> {{ candidates.experience }}<br>
+                                <i class="fas fa-tools"></i> <strong>Skills:</strong> {{ candidates.skills }}
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-md-12 text-center">
+                    <h5>No Data Found</h5>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+    <br>
+    {% include 'footer.html' %}
+</body>
+</html>
+
+
+
+

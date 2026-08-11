@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Daily Walkins - Update Profile</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        .card-custom {
+            margin-top: 50px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .btn-update {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .form-control {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'candidate_header.html' %}
+
+<div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-start">
+            <div class="col-md-12 ftco-animate text-center mb-5">
+                <h1 class="mb-3 bread">Update Details</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="contact-section mt-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card card-custom">
+                    <div class="card-header text-center">
+                        Update Candidate Details
+                    </div>
+                    <div class="card-body">
+                        <form action="{% url 'candidate_update' %}" method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row">
+                                    <input class="form-control" name="id" type="hidden" value="{{candidate.id}}" readonly>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Email:</label>
+                                    <input class="form-control" name="email" type="email" value="{{candidate.email}}" readonly required>
+                                </div>
+                                    <input class="form-control" name="password" type="hidden" value="{{candidate.password}}" readonly required>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Full Name:</label>
+                                    <input class="form-control" name="fullname" type="text" value="{{candidate.fullname}}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Mobile Number:</label>
+                                    <input class="form-control" name="mobile" type="text" value="{{candidate.mobile}}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">City:</label>
+                                    <input class="form-control" name="city" type="text" value="{{candidate.city}}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Qualification:</label>
+                                    <input class="form-control" name="qualification" type="text" value="{{candidate.qualification}}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Technologies:</label>
+                                    <input class="form-control" name="technologies" type="text" value="{{candidate.technologies}}" required>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label class="font-weight-bold">About Me:</label>
+                                    <textarea class="form-control" name="about_me" rows="3" required>{{candidate.about_me}}</textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Experience:</label>
+                                    <input class="form-control" name="experience" type="text" value="{{candidate.experience}}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">Skills:</label>
+                                    <input class="form-control" name="skills" type="text" value="{{candidate.skills}}" required>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label class="font-weight-bold">Candidate Profile:</label><br>
+                                    <input type="file" name="candidate_image" class="form-control-file">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-update mt-3">Update</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'footer.html' %}
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

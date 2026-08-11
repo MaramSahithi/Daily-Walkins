@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Daily Walkins</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'employer_header.html' %}
+
+    <div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-end justify-content-start">
+                <div class="col-md-12 ftco-animate text-center mb-5">
+                    <h1 class="mb-3 bread">Update Details</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg mt-5 mb-5">
+                        <div class="card-header text-center bg-primary text-white">
+                            <h3 class="mb-0">Update Employer Details</h3>
+                        </div>
+                        <div class="card-body">
+                            <form class="form-contact" action="{% url 'employer_update' %}" method="POST" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Company Name:</label>
+                                        <input class="form-control" name="company_name" id="company_name" type="text" value="{{ employer.company_name }}" required>
+                                    </div>
+
+                                        <input class="form-control" name="id" type="hidden" value="{{ employer.id }}" readonly>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Email:</label>
+                                        <input class="form-control" name="email" id="email" type="email" value="{{ employer.email }}" readonly required>
+                                    </div>
+
+                                        <input class="form-control" name="password" id="password" type="hidden" value="{{ employer.password }}" required>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Mobile Number:</label>
+                                        <input class="form-control" name="mobile" id="mobile" type="number" value="{{ employer.mobile }}" required>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Address:</label>
+                                        <textarea class="form-control" name="address" rows="4" required>{{ employer.address }}</textarea>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">City:</label>
+                                        <input class="form-control" name="city" id="city" type="text" value="{{ employer.city }}" required>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Website:</label>
+                                        <input class="form-control" name="website" id="website" type="url" value="{{ employer.website }}" required>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Employer Profile:</label>
+                                        <input type="file" id="img" name="employer_image" class="form-control">
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">Established Year:</label>
+                                        <input class="form-control" name="established" id="established" type="number" value="{{ employer.established }}" required>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <label class="font-weight-bold">About Company:</label>
+                                        <input class="form-control" name="about" id="about" type="text" value="{{ employer.about }}" required>
+                                    </div>
+
+                                    <div class="col-12 text-center">
+                                        <button type="submit" class="btn btn-primary w-50">Update</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer text-center">
+                            <small style="color:red">Make sure to verify the details before submitting.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% include 'footer.html' %}
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
+</html>
+

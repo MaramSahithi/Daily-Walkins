@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <title>Daily Walkins</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+        .form-control {
+            border-radius: 10px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    {% include 'employer_header.html' %}
+
+    <div class="hero-wrap hero-wrap-2" style="background-image: url({% static 'images/job.png' %});" data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-end justify-content-center">
+                <div class="col-md-12 text-center mb-5">
+                    <h1 class="mb-3 bread">Notification Update</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Form Section Start ========== -->
+    <section class="contact-section d-flex justify-content-center align-items-center mt-2" style="min-height: 80vh;">
+        <div class="col-lg-8 col-md-10">
+            <div class="card p-4">
+                <h2 class="text-center mb-4">Update Notification</h2>
+                <form class="form-contact" action="{% url 'notification_update' %}" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Notification ID:</label>
+                            <input class="form-control" name="id" type="number" value="{{ notifications.id }}" readonly>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Title:</label>
+                            <input class="form-control" name="title" type="text" value="{{ notifications.title }}" required>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Description:</label>
+                            <textarea class="form-control" name="description" rows="3" required>{{ notifications.description }}</textarea>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold">Salary:</label>
+                            <input class="form-control" name="salary" type="number" value="{{ notifications.salary }}" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold">Experience:</label>
+                            <input class="form-control" name="experience" type="text" value="{{ notifications.experience }}" required>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Required Skills:</label>
+                            <input class="form-control" name="skills_required" type="text" value="{{ notifications.skills_required }}" required>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Responsibility:</label>
+                            <input class="form-control" name="responsibility" type="text" value="{{ notifications.responsibility }}" required>
+                        </div>
+
+                            <input class="form-control" name="employer" type="hidden" value="{{ notifications.employer.id }}" readonly>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">City:</label>
+                            <input class="form-control" name="city" type="text" value="{{ notifications.city }}" required>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Interview Date:</label>
+                            <input class="form-control" name="interview_date" id="interview_date" type="date" value="{{ notifications.interview_date|date:'Y-m-d' }}" required>
+                        </div>
+
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">Update</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    {% include 'footer.html' %}
+</body>
+</html>
+
+
+<script>
+    // Set the maximum allowed date to today's date
+    document.getElementById("interview_date").setAttribute("min", new Date().toISOString().split("T")[0]);
+</script>
+
+
